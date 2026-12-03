@@ -3,6 +3,7 @@
 Read this first in every new session. It holds the decisions made so far, so they don't get re-asked or undone.
 The owner's editing guide (Thai) is `HOW-TO.md`. Keep both files up to date when something changes (see the end of this file).
 The latest session handoff (status, open PRs, pending questions, cover links) is `handoff.md`. Read it next.
+`AGENTS.md` points Codex (and other agents) to these same files; keep it short and in line with this file.
 
 ## Who and what
 
@@ -84,7 +85,7 @@ The latest session handoff (status, open PRs, pending questions, cover links) is
 - **ais_club (TikTok/IG):** the channel informs AIS staff about activities (what, why it matters to them, how to join) and builds the employer brand for outsiders through real staff stories. The owner is a Content Creator in the Internal Communication team who takes briefs to produce its clips. **In 2026 the owner does graphics and video editing only, not content ideation**, so don't credit "Concept" on 2026 ais_club clips.
 - **SB Design Square first job (IG reel, posted 10 Feb 2025):** the owner wrote the script, planned the camera angles, shot it (tripod plus a helper; the agency team held the lights), edited and posted it. Never publish the fee. **All Mattress / SB Design Square work is 2025 (BE 2568)**; the owner confirmed that earlier "2024" dates were typos. The owner also made a photo album for the Mattress Expo post, which SB Design Square ran on its main page (`facebook.com/sbdesignsquarethailand/posts/1174134924759161/`) and Mattress World shared.
 - **Roles from the owner's Notion (Creator Pieces):** iCreator and UGC clips = concept, shoot, on-camera, edit, text overlay. Green Screen = edit only.
-- **RoV Day 2026:** never say "68 angles" (the owner's TikTok caption exaggerated). Describe it as promoting RoV's offline event at Siam. The owner finds the RoV covers dull and will redo them later.
+- **RoV Day 2026:** never say "68 angles" (the owner's TikTok caption exaggerated). Describe it as promoting RoV's offline event at Siam. The owner finds the RoV covers dull and may redo them later.
 - **Staff Party 2026 clip** (TikTok 7638923717929651477) is a "dress-up game" edit inside "AI & VFX Edits for AIS"; the owner planned the shots, shot and edited it.
 - **Competition Entries:** the first image is the owner's own Rabbit card design (Australian Embassy, 2023). The Fastwork #FastChallenge sticker sheet's year is not confirmed.
 - **Sticker Sheets:** mixes client and personal sets in images taken from the old portfolio. The owner will make new images and split it into a client work and a personal work; until then leave `source` empty.
