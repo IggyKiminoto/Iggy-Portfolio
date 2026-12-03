@@ -7,21 +7,15 @@
 
 ---
 
-## 1. สถานะตอนนี้
+## 1. สถานะตอนนี้ (อัปเดต 3 ธ.ค. 2026 รอบบ่าย)
 
-- เว็บจริง https://iggyscreation.com = branch `main` (PR #12 merge แล้ว + `handoff.md` ของ Codex)
-- **มี PR เปิดค้าง 3 อัน ที่แก้ไฟล์ทับกัน** (ผลจากการทำงานซ้ำซ้อนระหว่าง Claude หลาย session กับ Codex):
-
-| PR | branch | ทำอะไร | ชนกับอะไร | แนะนำ |
-|---|---|---|---|---|
-| [#15](https://github.com/IggyKiminoto/Iggy-Portfolio/pull/15) | `claude/peaceful-maxwell-7o0rqw` | เรียงงานอัตโนมัติ (ดาว → ปีใหม่ → ลำดับไฟล์), ป้าย ★, ป้ายที่มา `source`, ซ่อน Internal Podcast, แก้ข้อความ iCreator ตามประกาศผล, รวม handoff นี้ | merge เข้า main ได้ไม่ชน | **merge ก่อน** |
-| [#13](https://github.com/IggyKiminoto/Iggy-Portfolio/pull/13) | `portfolio/clarify-icreator-results` | แก้ข้อความ iCreator (เรื่องเดียวกับ #15) | ชนกับ #15 ใน `public/content.js` | **ปิดทิ้ง** (#15 ทำครบแล้ว) |
-| [#14](https://github.com/IggyKiminoto/Iggy-Portfolio/pull/14) | `claude/project-thread-lyv7yj` | ปรับ UX สำหรับ HR: หน้าต่างบนปกโชว์งาน featured 4 ชิ้น ("Start here"), `SITE.workOrder` (Video ขึ้นก่อน), โชว์ 2 แถวเต็ม, ปุ่ม Copy อีเมล, เรียง Work → About → Services | หลัง merge #15 จะชนใน `HOW-TO.md` และ `public/content.js` | **ถามเจ้าของก่อน** ว่าเอาไหม ถ้าเอา: merge main เข้า branch #14 แก้ชน แล้วเช็กว่า "Start here" ใช้ลำดับดาวแบบใหม่ |
-
-- ผลทดลอง merge (3 ธ.ค.): main + #15 = ไม่ชน · ตามด้วย #13 = ชน `content.js` · ตามด้วย #14 = ชน `HOW-TO.md`, `content.js`
+- เว็บจริง https://iggyscreation.com = branch `main`
+- PR #15 merge แล้ว · PR #13 ปิดแล้ว
+- **PR #14 (ปรับ UX สำหรับ HR):** เจ้าของเอา แต่ขอแก้หลายจุด → รวมเข้า branch `claude/determined-keller-ulfwrd` แล้วแก้ใน PR ใหม่ของรอบนี้ · **PR #14 เดิมปิดได้เลย** (งานทั้งหมดอยู่ใน PR ใหม่แล้ว)
+- รอบ ธ.ค. (PR ใหม่) ทำอะไร: ดูหัวข้อ 2.1
 - เจ้าของ merge PR เองหลังดู Cloudflare preview (ลิงก์ preview อยู่ในคอมเมนต์ของบอท Cloudflare ในแต่ละ PR)
 
-## 2. สิ่งที่แชทนี้ทำไปแล้ว (PR #12 merge แล้ว, PR #15 รอ merge)
+## 2. สิ่งที่แชทก่อนทำไปแล้ว (PR #12 และ #15 merge แล้ว)
 
 - **BODY HACK: Work Pain Podcast — EP.1** งานล่าสุด ★ · YouTube · ชื่อตอนตามคลิปบน YouTube · ปก 1:1 จาก Canva หน้า 6
 - **SB Design Square: Mattress Expo** (2025, ลูกค้าจ้าง) 4 คลิป: งานแรกบน IG ของเจ้าของ + 3 คลิปบนเพจ Mattress World · ผลลัพธ์ "งานแรกทำให้ได้งานต่ออีก 3 งาน"
@@ -30,6 +24,15 @@
 - ซ่อน (`wip`): Project VTR, Instagram Filters, NFT Game Characters, Internal Podcast
 - ระบบ: `format` ทีละคลิป (กรอบตัวเล่นเปลี่ยนตามคลิป), `thumbnail` (ปกสำรอง), `source`, การเรียงอัตโนมัติ, ป้ายดาว
 - ระบบปก: ขั้นตอน + เช็กลิสต์ใน `public/images/covers/README.md` · ไกด์มุมไอคอน `design/cover-guide-800.png`
+
+## 2.1 รอบ ธ.ค. 2026 (PR จาก `claude/determined-keller-ulfwrd`)
+
+- รวม PR #14: หน้าต่าง "Start here" บน Cover, Video ขึ้นก่อนในส่วน WORK, โชว์ 2 แถวเต็ม, About ก่อน Services
+- แก้ตามเจ้าของ: ชื่อโฟลเดอร์ "Animation" ไม่ตกบรรทัด · ป้ายตำแหน่งขึ้นบรรทัดใหม่ได้แค่ตรง "·" · อีเมลอยู่ในซองอย่างเดียว · เอาแถบเหลืองคั่นออก (เหลือขอบกระดาษฉีก) · ดาว pixel ใหม่ (สมมาตร ปลายมน มีขอบ) · ปุ่มบนหน้าต่าง Cover เป็นสีเทา (กดไม่ได้) · "Start here" เรียงตามดาว → ปี
+- ใหม่: ลิงก์เฉพาะส่วน (`#about` ฯลฯ แถบที่อยู่เว็บเปลี่ยนตามส่วนที่ดู) + ลิงก์เฉพาะผลงาน `#work/<ชื่อไฟล์ปก>` + ปุ่ม **Copy link** ในหน้าต่างผลงาน
+- ข้อมูล: ปีงานกราฟิก 6 ชิ้น · บทบาท iCreator / UGC (จาก Notion) · งานแรก SB Design Square บน IG · คลิป Staff Party 2026 = "dress-up game edit" · เปิด Internal Podcast (คลิป TikTok) และ Instagram Filters (คลิป TikTok ฟิลเตอร์ Pride Month) · **ซ่อน Green Screen** (เจ้าของบอกว่าบางฉากคล้ายหนังดัง รอยืนยัน)
+- รอบต่อมา (วันเดียวกัน): ปุ่มกรองวิดีโอ (UGC & Reviews · AI & VFX · Events · Gaming · Podcast) · Internal Podcast ปี 2023 · รูปบัตร Rabbit ของเจ้าของเป็นรูปแรกใน Competition Entries · ลิงก์ photo album บนเพจ SB Design Square · แก้ปีใน Notion ของ SB เป็น 2025
+- Mascot Animation: ยังใช้ลิงก์ Sway ไม่ฝังในเว็บ (ฝังแล้วโหลดนาน เห็นแต่โลโก้ Sway และเลื่อนดูทั้งหน้า Sway ในกรอบเล็ก)
 
 ## 3. งานปก (เจ้าของกำลังทำผ่านมือถือ)
 
@@ -71,11 +74,11 @@
 | 20 | ⬜ | Podcast Summary Infographics | `podcast-summary-infographics.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/gfx-podcast-summary-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/gfx-podcast-summary-2.jpg) |
 | 21 | ⬜ | Rebranding: Visual Identity | `rebranding-visual-identity.jpg` |  | [รูป](https://iggyscreation.com/images/work/gfx-rebranding.jpg) · [ลิงก์](https://www.instagram.com/chem.by.jaejo/) |
 | 22 | ⬜ | Festival E-card | `festival-e-card.jpg` |  | [รูป](https://iggyscreation.com/images/work/gfx-ecard-songkran.jpg) |
-| 23 | 🙈 | Instagram Filters | `instagram-filters.jpg` |  | [รูป](https://iggyscreation.com/images/work/gfx-ig-filters.jpg) |
+| 23 | ⬜ | Instagram Filters | `instagram-filters.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7246329196736236805) · [รูป](https://iggyscreation.com/images/work/gfx-ig-filters.jpg) |
 | 24 | 🙈 | NFT Game Characters | `nft-game-characters.jpg` |  | [รูป](https://iggyscreation.com/images/work/char-nft.jpg) |
 | 25 | ⬜ | Competition Entries | `competition-entries.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/gfx-comp-fastwork.jpg) · [รูป 2](https://iggyscreation.com/images/work/gfx-comp-australian-embassy.jpg) |
 | 26 | ⬜ | Better Content with Generative AI | `better-content-with-generative-ai.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/ld-ai-class-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/ld-ai-class-2.jpg) · [รูป 3](https://iggyscreation.com/images/work/ld-ai-class-3.jpg) · [รูป 4](https://iggyscreation.com/images/work/ld-ai-class-4.jpg) |
-| 27 | 🙈 | Internal Podcast (Video Series) | `internal-podcast-video-series.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/video-podcast-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/video-podcast-2.jpg) |
+| 27 | ⬜ | Internal Podcast (Video Series) | `internal-podcast-video-series.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7259338325486570757) · [รูป 1](https://iggyscreation.com/images/work/video-podcast-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/video-podcast-2.jpg) |
 | 28 | ⬜ | SB Design Square: Mattress Expo ★ | `sb-design-square-mattress-expo.jpg` |  | [คลิป 1](https://www.facebook.com/reel/1368411784467787) · [คลิป 2](https://www.instagram.com/reel/DF47eIpPx4c/) · [คลิป 3](https://www.facebook.com/SBMattressWorld/videos/3974091859510343/) · [คลิป 4](https://www.facebook.com/SBMattressWorld/videos/1226994228963363/) |
 | 29 | ⬜ | Songkran Greeting: Before / After | `songkran-greeting-before-after.jpg` |  | [คลิป 1](https://www.facebook.com/reel/1726035329111426) · [คลิป 2](https://www.facebook.com/reel/1379832099821431) |
 | 30 | 🙈 | Project VTR | `project-vtr.jpg` |  | [รูป](https://iggyscreation.com/images/work/video-project-vtr.jpg) |
@@ -83,21 +86,21 @@
 | 32 | ⬜ | AIS Sports Day 2024: Team Captains | `ais-sports-day-2024-team-captains.jpg` |  | [คลิป](https://www.facebook.com/reel/870470888570657) |
 | 33 | ⬜ | iCreator Camp Gen 2: SONY Briefs ★ | `icreator-camp-gen-2-sony-briefs.jpg` |  | [คลิป 1](https://www.instagram.com/reel/DJu9Cd9z8Fm/) · [คลิป 2](https://www.instagram.com/reel/DJIZD18zAYo/) |
 | 34 | ⬜ | UGC Reviews: Food & Shopping | `ugc-reviews-food-shopping.jpg` |  | [คลิป 1](https://www.instagram.com/reel/DFE5inbvAk_/) · [คลิป 2](https://www.instagram.com/reel/DHSbKQOPv_5/) · [คลิป 3](https://www.instagram.com/reel/DEh_RnLygUq/) · [คลิป 4](https://www.instagram.com/reel/CySKFP3yZSY/) |
-| 35 | ⬜ | Green Screen: Zero-Budget Movie Scene | `green-screen-zero-budget-movie-scene.jpg` |  | [คลิป](https://www.tiktok.com/@ikkyoxd/video/7616574995463982357) |
+| 35 | 🙈 | Green Screen: Zero-Budget Movie Scene | `green-screen-zero-budget-movie-scene.jpg` |  | [คลิป](https://www.tiktok.com/@ikkyoxd/video/7616574995463982357) |
 
 ## 4. คำถามที่ยังรอเจ้าของตอบ
 
 | เรื่อง | คำถาม |
 |---|---|
-| PR #14 | เอาการปรับ UX ชุดนี้ไหม (หน้าต่าง "Start here", Video ขึ้นก่อน, 2 แถว, ปุ่ม Copy อีเมล, About ก่อน Services) |
-| บทบาท | iCreator Camp, UGC Reviews, Green Screen: คิด / ถ่าย / พากย์ / ตัด ทำเองหมดไหม (ตอนนี้ `role: []` + TODO) |
-| SB Design Square | งานแรกบน IG ทำส่วนไหน และเป็นงานจ้างหรือทำเพิ่มเอง |
-| ดาว Graphic | ยังไม่มีงานติดดาว ให้เจ้าของเลือก 2–3 ชิ้น |
-| ปีงานกราฟิก | 8 ชิ้นไม่มีปี (AIS × 3BB Mascot, Character Design Proposals, Sticker Sheets, Internal Comms Infographics, Social Posts, Podcast Summary, Rebranding, Festival E-card, Competition Entries) → ตอนนี้ไปอยู่ท้ายโฟลเดอร์ |
-| Sticker Sheets | `source` เป็น client หรือ personal |
-| ข้อมูลจาก Notion ที่รอยืนยัน | Jungle Juice เกี่ยวกับ Sale Here จริงไหม (เว็บเขียน "barter via Sale Here" ตามที่เจ้าของบอกในแชท) · Index Living Mall เป็น barter หรือทำเอง · ฟุตเทจ Green Screen มาจากไหน และขึ้นเว็บได้ไหม |
-| ลิงก์ที่รอ | Internal Podcast: คลิปสั้นบน YouTube unlisted (แล้วเอา `wip` ออก) · Mascot Animation: ถ้าอัป YouTube unlisted ได้จะเล่นในเว็บได้ · Instagram Filters: มีคลิปอัดหน้าจอไหม |
-| อื่น ๆ (ค้างจากเดิม) | เลือก `cardStyle` polaroid/overlay หลังทำปกครบ · ชุดตัวละคร `character/<mode>/1..6.png` · `asOf` ของ side projects |
+| ข้อความบน Cover | "PLAN. SHOOT. EDIT. POST." / ตำแหน่ง "End-to-End Creator · Design \| Production \| Animation" จะปรับไหม (Claude เสนอทางเลือกไว้ในแชท รอเลือก) |
+| ตัวกรองวิดีโอ | ทำแล้ว · เจ้าของจะหาเรฟดีไซน์มาปรับหน้าตาทีหลัง |
+| Green Screen | เจ้าของให้ซ่อนไปก่อน |
+| Sticker Sheets | เจ้าของจะทำรูปใหม่ แล้วแยกเป็น 2 งาน (ลูกค้า / ส่วนตัว) |
+| ปีที่ยังขาด | Character Design Proposals, Podcast Summary Infographics, Competition Entries (Rabbit = 2023 · Fastwork #FastChallenge ปีไหน) |
+| ดาว Graphic | เจ้าของจะทำงานเพิ่มก่อน ยังไม่มีงานติดดาว |
+| ข้อมูลจาก Notion ที่รอยืนยัน | Jungle Juice เกี่ยวกับ Sale Here ยังไง (แคปชันแท็กแบรนด์ตรง) · ยอด 59K เป็นของคลิปไหน |
+| Mascot Animation | อัป YouTube unlisted ไหม (ถ้าอัป จะเล่นในเว็บได้เลย) |
+| อื่น ๆ | ชุดตัวละคร `character/<mode>/1..6.png` (ยังไม่ทำ) · `asOf` ของ side projects (ทยอยใส่ได้) |
 
 Notion ของเจ้าของ: หน้า "🎥 Creator Work & Portfolio" (มีฐานข้อมูล Creator Projects / Creator Pieces และรายการ "สิ่งที่ Iggy ต้องยืนยัน") เป็นรายการทำงานที่ยังไม่ครบ ข้อที่เขียนว่า "รอยืนยัน" ห้ามขึ้นเว็บ
 
