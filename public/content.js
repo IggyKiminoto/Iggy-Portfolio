@@ -321,7 +321,7 @@ window.WORKS = [
     title: "RoV Day 2026 at Siam",
     source: "client",
     clips: [
-      { url: "https://www.tiktok.com/@iggylengame/video/7658989879522626836", label: "Mystery Box promo: 68 angles of one box" },
+      { url: "https://www.tiktok.com/@iggylengame/video/7658989879522626836", label: "Mystery Box promo at Siam" },
       { url: "https://www.tiktok.com/@iggylengame/video/7664258469968612629", label: "RoV Day, introvert edition" },
       { url: "https://www.tiktok.com/@iggylengame/video/7657973131671293204", label: "Teaser: an AI shot drops the box from the sky", role: ["AI image-to-video"] },
     ],
@@ -330,7 +330,7 @@ window.WORKS = [
     client: "Garena RoV Thailand",
     year: "2026",
     role: ["Concept", "On-site shoot", "Edit", "Post"],
-    highlight: "Offline event promo. With only a mystery box to film, I shot it from 68 angles to make a small setup feel big.",
+    highlight: "Promo clips for RoV's offline event at Siam: I went on site, filmed the Mystery Box setup and cut it into clips that invite players to come and join.",
     featured: true,
     details: {
       platform: "TikTok · vertical · 0:39 each · Mystery Box clip is a paid partnership",
@@ -762,6 +762,7 @@ window.WORKS = [
   },
   {
     title: "Competition Entries",
+    featured: true,   // งานติดดาวชิ้นแรกของ Graphic (บัตร Rabbit)
     source: "competition",
     images: [
       { src: "images/work/gfx-comp-rabbit-card.jpg", caption: "My Rabbit card design for the Australian Embassy's 2023 competition" },

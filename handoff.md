@@ -10,7 +10,7 @@
 ## 1. สถานะตอนนี้ (อัปเดต 3 ธ.ค. 2026 รอบบ่าย)
 
 - เว็บจริง https://iggyscreation.com = branch `main`
-- PR #15 merge แล้ว · PR #13 ปิดแล้ว
+- PR #13, #14 ปิดแล้ว · PR #15, #16 merge แล้ว · รอบปก (หน้า 1, 4, 28) อยู่ใน PR ใหม่
 - **PR #14 (ปรับ UX สำหรับ HR):** เจ้าของเอา แต่ขอแก้หลายจุด → รวมเข้า branch `claude/determined-keller-ulfwrd` แล้วแก้ใน PR ใหม่ของรอบนี้ · **PR #14 เดิมปิดได้เลย** (งานทั้งหมดอยู่ใน PR ใหม่แล้ว)
 - รอบ ธ.ค. (PR ใหม่) ทำอะไร: ดูหัวข้อ 2.1
 - เจ้าของ merge PR เองหลังดู Cloudflare preview (ลิงก์ preview อยู่ในคอมเมนต์ของบอท Cloudflare ในแต่ละ PR)
@@ -37,7 +37,7 @@
 ## 3. งานปก (เจ้าของกำลังทำผ่านมือถือ)
 
 - Canva: ดีไซน์ **Iggy Portfolio Covers** (id `DAHcHkEK67g`) 800×800 · Codex ตั้งชื่อหน้าตามชื่อไฟล์ `.jpg` ไว้แล้ว แต่เจ้าของเรียงหน้าใหม่ได้ → **จับคู่ด้วยชื่อหน้า + ดูภาพจริงเสมอ** ถ้าไม่แน่ใจให้ถาม
-- ที่เสร็จแล้ว: หน้า 6 = BODY HACK (ขึ้นเว็บแล้ว) · หน้า 1 (นกฮูก AIS) ยังทำไม่เสร็จ
+- ที่เสร็จแล้ว: หน้า 6 = BODY HACK · หน้า 1 = HR Chatbot (นกฮูก) · หน้า 4 = RoV Day 2026 · หน้า 28 = SB Design Square · เจ้าของบอกว่าปก RoV ยังไม่น่าสนใจ จะแก้ทีหลัง · หน้า 28 มีคำว่า "UCG" (น่าจะพิมพ์ผิดจาก UGC) แจ้งเจ้าของแล้ว
 - **ขั้นตอนเมื่อเจ้าของบอกว่าหน้าไหนเสร็จ:**
   1. หาดีไซน์ด้วย Canva connector (`search-designs` คำว่า "Iggy Portfolio Covers") → `export-design` เฉพาะหน้านั้น เป็น JPG 800×800 (ใส่ `pages`, `width`, `height`)
   2. ดาวน์โหลด → ตรวจว่าเป็นงานไหน → บีบให้ไม่เกิน 150 KB → บันทึกเป็น `public/images/covers/<ชื่อไฟล์>.jpg`
@@ -53,9 +53,9 @@
 | # | สถานะ | ผลงาน | ชื่อไฟล์ปก | หน้า Canva | ลิงก์ |
 |---|---|---|---|---|---|
 | 1 | ✅ | BODY HACK: Work Pain Podcast — EP.1 ★ | `body-hack-work-pain-podcast-ep-1.jpg` | 6 | [คลิป](https://www.youtube.com/watch?v=712x-5HYMkE) |
-| 2 | ⬜ | HR Chatbot Launch Animation ★ | `hr-chatbot-launch-animation.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7538425611467902216) |
+| 2 | ✅ | HR Chatbot Launch Animation ★ | `hr-chatbot-launch-animation.jpg` | 1 | [คลิป](https://www.tiktok.com/@ais_club/video/7538425611467902216) |
 | 3 | ⬜ | AIS Club Launch: Employer Branding ★ | `ais-club-launch-employer-branding.jpg` |  | [คลิป 1](https://www.tiktok.com/@ais_club/video/7161622924850367771) · [คลิป 2](https://www.tiktok.com/@ais_club/video/7173988177990913306) · [คลิป 3](https://www.tiktok.com/@ais_club/video/7189203236740533530) |
-| 4 | ⬜ | RoV Day 2026 at Siam ★ | `rov-day-2026-at-siam.jpg` |  | [คลิป 1](https://www.tiktok.com/@iggylengame/video/7658989879522626836) · [คลิป 2](https://www.tiktok.com/@iggylengame/video/7664258469968612629) · [คลิป 3](https://www.tiktok.com/@iggylengame/video/7657973131671293204) |
+| 4 | ✅ | RoV Day 2026 at Siam ★ | `rov-day-2026-at-siam.jpg` | 4 | [คลิป 1](https://www.tiktok.com/@iggylengame/video/7658989879522626836) · [คลิป 2](https://www.tiktok.com/@iggylengame/video/7664258469968612629) · [คลิป 3](https://www.tiktok.com/@iggylengame/video/7657973131671293204) |
 | 5 | ⬜ | AI & VFX Edits for AIS | `ai-vfx-edits-for-ais.jpg` |  | [คลิป 1](https://www.tiktok.com/@ais_club/video/7701369408421154068) · [คลิป 2](https://www.tiktok.com/@ais_club/video/7481265093930437895) · [คลิป 3](https://www.tiktok.com/@ais_club/video/7638923717929651477) |
 | 6 | ⬜ | JUMP Thailand Hackathon 2026 | `jump-thailand-hackathon-2026.jpg` |  | [คลิป 1](https://www.tiktok.com/@ais_club/video/7676400754101423380) · [คลิป 2](https://www.tiktok.com/@ais_club/video/7683364721118039313) · [คลิป 3](https://www.tiktok.com/@ais_club/video/7685719654207311124) · [คลิป 4](https://www.tiktok.com/@ais_club/video/7689094466644282645) |
 | 7 | ⬜ | AIS Wellness: Hack Your Health | `ais-wellness-hack-your-health.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7669755196855110919) |
@@ -76,10 +76,10 @@
 | 22 | ⬜ | Festival E-card | `festival-e-card.jpg` |  | [รูป](https://iggyscreation.com/images/work/gfx-ecard-songkran.jpg) |
 | 23 | ⬜ | Instagram Filters | `instagram-filters.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7246329196736236805) · [รูป](https://iggyscreation.com/images/work/gfx-ig-filters.jpg) |
 | 24 | 🙈 | NFT Game Characters | `nft-game-characters.jpg` |  | [รูป](https://iggyscreation.com/images/work/char-nft.jpg) |
-| 25 | ⬜ | Competition Entries | `competition-entries.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/gfx-comp-fastwork.jpg) · [รูป 2](https://iggyscreation.com/images/work/gfx-comp-australian-embassy.jpg) |
+| 25 | ⬜ | Competition Entries ★ | `competition-entries.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/gfx-comp-fastwork.jpg) · [รูป 2](https://iggyscreation.com/images/work/gfx-comp-australian-embassy.jpg) |
 | 26 | ⬜ | Better Content with Generative AI | `better-content-with-generative-ai.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/ld-ai-class-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/ld-ai-class-2.jpg) · [รูป 3](https://iggyscreation.com/images/work/ld-ai-class-3.jpg) · [รูป 4](https://iggyscreation.com/images/work/ld-ai-class-4.jpg) |
 | 27 | ⬜ | Internal Podcast (Video Series) | `internal-podcast-video-series.jpg` |  | [คลิป](https://www.tiktok.com/@ais_club/video/7259338325486570757) · [รูป 1](https://iggyscreation.com/images/work/video-podcast-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/video-podcast-2.jpg) |
-| 28 | ⬜ | SB Design Square: Mattress Expo ★ | `sb-design-square-mattress-expo.jpg` |  | [คลิป 1](https://www.facebook.com/reel/1368411784467787) · [คลิป 2](https://www.instagram.com/reel/DF47eIpPx4c/) · [คลิป 3](https://www.facebook.com/SBMattressWorld/videos/3974091859510343/) · [คลิป 4](https://www.facebook.com/SBMattressWorld/videos/1226994228963363/) |
+| 28 | ✅ | SB Design Square: Mattress Expo ★ | `sb-design-square-mattress-expo.jpg` | 28 | [คลิป 1](https://www.facebook.com/reel/1368411784467787) · [คลิป 2](https://www.instagram.com/reel/DF47eIpPx4c/) · [คลิป 3](https://www.facebook.com/SBMattressWorld/videos/3974091859510343/) · [คลิป 4](https://www.facebook.com/SBMattressWorld/videos/1226994228963363/) |
 | 29 | ⬜ | Songkran Greeting: Before / After | `songkran-greeting-before-after.jpg` |  | [คลิป 1](https://www.facebook.com/reel/1726035329111426) · [คลิป 2](https://www.facebook.com/reel/1379832099821431) |
 | 30 | 🙈 | Project VTR | `project-vtr.jpg` |  | [รูป](https://iggyscreation.com/images/work/video-project-vtr.jpg) |
 | 31 | ⬜ | AIS × 3BB Mascot Animation | `ais-3bb-mascot-animation.jpg` |  | [รูป 1](https://iggyscreation.com/images/work/anim-ais3bb-1.jpg) · [รูป 2](https://iggyscreation.com/images/work/anim-ais3bb-2.jpg) · [Sway](https://sway.cloud.microsoft/jgscij4XgmxJVDFh?ref=Link) |
@@ -97,7 +97,7 @@
 | Green Screen | เจ้าของให้ซ่อนไปก่อน |
 | Sticker Sheets | เจ้าของจะทำรูปใหม่ แล้วแยกเป็น 2 งาน (ลูกค้า / ส่วนตัว) |
 | ปีที่ยังขาด | Character Design Proposals, Podcast Summary Infographics, Competition Entries (Rabbit = 2023 · Fastwork #FastChallenge ปีไหน) |
-| ดาว Graphic | เจ้าของจะทำงานเพิ่มก่อน ยังไม่มีงานติดดาว |
+| ดาว Graphic | ติดดาวแล้ว 1 ชิ้น: Competition Entries (บัตร Rabbit) · เจ้าของจะทำงานเพิ่ม |
 | ข้อมูลจาก Notion ที่รอยืนยัน | Jungle Juice เกี่ยวกับ Sale Here ยังไง (แคปชันแท็กแบรนด์ตรง) · ยอด 59K เป็นของคลิปไหน |
 | Mascot Animation | อัป YouTube unlisted ไหม (ถ้าอัป จะเล่นในเว็บได้เลย) |
 | อื่น ๆ | ชุดตัวละคร `character/<mode>/1..6.png` (ยังไม่ทำ) · `asOf` ของ side projects (ทยอยใส่ได้) |

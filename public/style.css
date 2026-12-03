@@ -181,6 +181,7 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
   box-shadow: 4px 4px 0 var(--ink);
 }
 .label-part { display: inline-block; white-space: nowrap; }
+.label-part:not(:last-child) { margin-right: .7em; }
 .hero-title {
   font-size: clamp(38px, 10.5vw, 64px);
   margin: 14px 0 10px;
