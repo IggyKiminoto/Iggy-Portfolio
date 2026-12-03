@@ -253,13 +253,14 @@
       "..y..",
     ],
     star: [
-      "...n...",
-      "..nnn..",
-      "nnnnnnn",
-      ".nnnnn.",
-      ".nn.nn.",
-      "nn...nn",
-      "n.....n",
+      "....n....",
+      "...nyn...",
+      "nnnyyynnn",
+      "nyyyyyyyn",
+      ".nyyyyyn.",
+      ".nyyyyyn.",
+      ".nyynyyn.",
+      ".nnn.nnn.",
     ],
     arrowR: [
       "...n...",
@@ -457,8 +458,15 @@
       setTimeout(() => a.classList.remove("is-pressed"), 1000 / FPS * 2);
     }
     scrollToId(id);
-    history.replaceState(null, "", "#" + id);
+    setHash(id === "top" ? "" : id);
   });
+
+  // ---------- ลิงก์เฉพาะส่วน / เฉพาะผลงาน (ส่งให้คนอื่นได้) ----------
+  // iggyscreation.com/#about = เลื่อนไปส่วนนั้น · iggyscreation.com/#work/<ชื่อไฟล์ปก> = เปิดผลงานนั้นเลย
+  // แถบที่อยู่เว็บเปลี่ยนตามส่วนที่กำลังดู เลยก๊อปลิงก์จากแถบที่อยู่ไปส่งได้ทันที
+  function setHash(h) {
+    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  }
 
   // โผล่ขึ้นมาเป็นจังหวะ เมื่อเลื่อนมาถึง
   const popObserver =
@@ -665,8 +673,8 @@
   // จัดคำบอกหน้าที่เข้ากลุ่มขั้นตอนงาน (ไม่ต้องแก้ข้อมูลเดิม)
   const PHASES = [
     { label: "DESIGN", words: ["key visual", "illustration", "design", "character", "artwork", "poster", "thumbnail", "banner", "thumbnail & banner"] },
-    { label: "PRE-PROD", words: ["concept", "idea", "script", "shot list", "storyboard", "brief", "planning", "plan"] },
-    { label: "PRODUCTION", words: ["shoot", "on-site shoot", "filming", "camera", "camera setup", "directing", "animation", "animate"] },
+    { label: "PRE-PROD", words: ["concept", "idea", "script", "shot list", "storyboard", "brief", "planning", "plan", "shot planning", "camera angles"] },
+    { label: "PRODUCTION", words: ["shoot", "on-site shoot", "filming", "camera", "camera setup", "directing", "animation", "animate", "on-camera", "host"] },
     { label: "POST-PROD", words: [] },
     { label: "PUBLISH", words: ["post", "publish", "posting", "upload"] },
   ];
@@ -816,7 +824,11 @@
     });
     if (!names.length) document.getElementById("clients").remove();
     setText("[data-site=name]", SITE.name);
-    setText("[data-site=role]", SITE.role);
+    // ป้ายตำแหน่ง: ขึ้นบรรทัดใหม่ได้เฉพาะตรง "·" (คำว่า Animation จะไม่ตกไปอยู่บรรทัดเดียว)
+    const roleEl = document.querySelector("[data-site=role]");
+    if (roleEl && SITE.role) roleEl.replaceChildren(...String(SITE.role).split(" · ").map((part, i, all) =>
+      el("span", { class: "label-part", text: part + (i < all.length - 1 ? " · " : "") })
+    ));
     setText("[data-site=tagline]", SITE.tagline);
     setText("[data-site=about]", SITE.about);
     setText("[data-site=year]", String(new Date().getFullYear()));
@@ -825,18 +837,6 @@
 
     renderReel();
 
-    const ticker = document.getElementById("ticker");
-    const words = SITE.marquee && SITE.marquee.length ? SITE.marquee : [SITE.role || "PORTFOLIO"];
-    for (let k = 0; k < 2; k++) {
-      const group = el("div", { class: "ticker-item" });
-      for (let r = 0; r < 3; r++) {
-        words.forEach((w) => {
-          group.appendChild(el("span", { text: w }));
-          group.appendChild(spriteNode("star"));
-        });
-      }
-      ticker.appendChild(group);
-    }
   }
 
   // ประเภทงานของแต่ละผลงาน (ดูจากหมวดแรก) — ใช้ทั้งจอคลิปและโฟลเดอร์ผลงาน
@@ -904,12 +904,14 @@
     return "";
   }
   const modeById = (id) => asList(SITE.modes).find((m) => m.id === id);
-  function worksOfMode(id) {
-    const list = works.filter((w) => modeOfWork(w) === id);
-    // งานติดดาว (featured) ขึ้นก่อน → ปีใหม่ไปเก่า → ถ้าปีเท่ากันใช้ลำดับในไฟล์
+  // งานติดดาว (featured) ขึ้นก่อน → ปีใหม่ไปเก่า → ถ้าปีเท่ากันใช้ลำดับในไฟล์
+  function ranked(list) {
     return list.map((w, i) => [w, i]).sort((a, b) =>
       (b[0].featured ? 1 : 0) - (a[0].featured ? 1 : 0) || yearOf(b[0]) - yearOf(a[0]) || a[1] - b[1]
     ).map((x) => x[0]);
+  }
+  function worksOfMode(id) {
+    return ranked(works.filter((w) => modeOfWork(w) === id));
   }
 
   // กล่องผลงาน 1 ช่อง (รูปปก + ชื่อ + คำบรรยายสั้น) กดแล้วเปิดหน้าต่างดูผลงาน
@@ -997,6 +999,15 @@
     let list = [], idx = 0, lastFocus = null;
     const title = el("span", { class: "win-title" });
     const closeBtn = el("button", { type: "button", class: "viewer-close", "aria-label": "Close" }, [el("i", { class: "w-close" })]);
+    const linkBtn = el("button", { type: "button", class: "viewer-link", text: "Copy link" });
+    linkBtn.addEventListener("click", () => {
+      const done = () => {
+        linkBtn.textContent = "Copied ✓";
+        setTimeout(() => (linkBtn.textContent = "Copy link"), 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, () => {});
+    });
+    let hashBefore = "";
     const body = el("div", { class: "viewer-body" });
     const count = el("span", { class: "tv-count" });
     const prev = el("button", { type: "button", class: "tv-arrow", "aria-label": "Previous project" });
@@ -1004,7 +1015,7 @@
     prev.appendChild(spriteNode("arrowL"));
     next.appendChild(spriteNode("arrowR"));
     const win = el("div", { class: "win viewer-win", role: "dialog", "aria-modal": "true", "aria-label": "Project" }, [
-      el("div", { class: "win-bar" }, [el("span", { class: "win-icon" }, [spriteNode("clapper")]), title, closeBtn]),
+      el("div", { class: "win-bar" }, [el("span", { class: "win-icon" }, [spriteNode("clapper")]), title, linkBtn, closeBtn]),
       body,
       el("div", { class: "win-status viewer-status" }, [prev, count, next]),
     ]);
@@ -1017,6 +1028,8 @@
       const w = list[idx];
       title.textContent = w.title;
       win.setAttribute("aria-label", w.title);
+      setHash("work/" + slugOf(w));
+      linkBtn.textContent = "Copy link";
       const media = mediaBlock(w);
       const info = workInfo(w, { showTags: true, detailsLabel: "Behind the work" });
       const details = info.find((n) => n && n.tagName === "DETAILS");
@@ -1033,6 +1046,7 @@
     function open(w, l, from) {
       list = l && l.length ? l : [w];
       lastFocus = from || document.activeElement;
+      if (root.hidden) hashBefore = location.hash.slice(1);
       root.hidden = false;
       document.documentElement.classList.add("is-locked");
       show(Math.max(0, list.indexOf(w)));
@@ -1041,6 +1055,7 @@
     function close() {
       root.hidden = true;
       body.replaceChildren(); // หยุดคลิปที่เล่นอยู่
+      setHash(hashBefore.indexOf("work/") === 0 ? "work" : hashBefore);
       document.documentElement.classList.remove("is-locked");
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -1060,7 +1075,7 @@
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
       }
     });
-    return { open: open, close: close };
+    return { open: open, close: close, isOpen: () => !root.hidden };
   })();
 
   // ---------- หน้าต่างบน Cover: เลือกประเภทงานแล้วขึ้นผลงานเป็น grid ----------
@@ -1100,11 +1115,22 @@
       screen.scrollTop = 0;
       count.textContent = list.length + (list.length > 1 ? " projects" : " project") + " · tap to open";
     };
+    // ตอนเปิดเว็บ (ยังไม่เลือกโฟลเดอร์): โชว์งานเด่น (featured) 4 ชิ้นแรกไว้ก่อน ไม่ปล่อยจอว่าง
+    const picks = ranked(works.filter((w) => w.featured)).slice(0, SITE.startHereCount || 4);
     reelApi.off = () => {
       wrap.classList.remove("is-on", "slide-up");
-      screen.replaceChildren(offScreen);
-      label.textContent = appTitle;
-      count.textContent = "READY";
+      if (!picks.length) {
+        screen.replaceChildren(offScreen);
+        label.textContent = appTitle;
+        count.textContent = "READY";
+        return;
+      }
+      const grid = el("div", { class: "tile-grid in-win is-picks" });
+      picks.forEach((w) => grid.appendChild(makeTile(w, picks)));
+      screen.replaceChildren(grid);
+      screen.scrollTop = 0;
+      label.textContent = appTitle + " · " + (SITE.startHereLabel || "Start here");
+      count.textContent = picks.length + " top picks · tap to open";
     };
     reelApi.off();
   }
@@ -1116,32 +1142,74 @@
     const select = document.getElementById("work-filter");
     const wrap = document.getElementById("work-types");
     if (!section) return;
-    const modes = asList(SITE.modes).filter((m) => worksOfMode(m.id).length);
+    // ลำดับกลุ่มในส่วน WORK ตาม workOrder ใน content.js (ไม่กระทบลำดับโฟลเดอร์บน Cover)
+    const order = asList(SITE.workOrder);
+    const rank = (m) => (order.indexOf(m.id) < 0 ? 99 : order.indexOf(m.id));
+    const modes = asList(SITE.modes).filter((m) => worksOfMode(m.id).length).sort((a, b) => rank(a) - rank(b));
     if (!modes.length) return section.remove();
-    const SHOW = 6;
+    // โชว์ 2 แถวเต็มพอดี: จอกว้าง 4 คอลัมน์ = 8 ชิ้น, จอคอมทั่วไป 3 คอลัมน์ = 6 ชิ้น (ขนาดการ์ดเท่าเดิม)
+    const wide = window.matchMedia("(min-width: 1400px)");
+    const showCount = () => (wide.matches ? 8 : 6);
     const mobile = window.matchMedia("(max-width: 899px)");
     const blocks = modes.map((m) => {
       const list = worksOfMode(m.id);
+      const navList = list.slice(); // ลิสต์ที่ปุ่ม ← → ในหน้าต่างผลงานใช้ (เปลี่ยนตามปุ่มกรอง)
       const grid = el("div", { class: "tile-grid" });
-      list.forEach((w, i) => {
-        const t = makeTile(w, list, { inline: true });
-        if (i >= SHOW) t.classList.add("is-extra");
-        grid.appendChild(t);
-      });
-      const more = list.length > SHOW ? el("button", { type: "button", class: "px-btn px-btn-cream work-more-btn", text: "Show all " + list.length + " ↓" }) : null;
-      if (more) more.addEventListener("click", () => {
+      const tiles = list.map((w) => grid.appendChild(makeTile(w, navList, { inline: true })));
+      const more = el("button", { type: "button", class: "px-btn px-btn-cream work-more-btn" });
+      const shown = () => tiles.filter((t) => !t.classList.contains("is-out"));
+      const markExtra = () => {
+        const show = showCount();
+        const vis = shown();
+        tiles.forEach((t) => t.classList.remove("is-extra"));
+        vis.forEach((t, i) => t.classList.toggle("is-extra", i >= show));
+        more.hidden = vis.length <= show;
+        more.textContent = grid.classList.contains("show-all") ? "Show less ↑" : "Show all " + vis.length + " ↓";
+      };
+      wide.addEventListener("change", markExtra);
+      more.addEventListener("click", () => {
         inline.close();
         const open = grid.classList.toggle("show-all");
-        more.textContent = open ? "Show less ↑" : "Show all " + list.length + " ↓";
+        markExtra();
         if (open) grid.querySelectorAll(".is-extra").forEach((t, i) => popNow(t, i * 40));
       });
+      // ปุ่มกรองย่อย (modes[].chips ใน content.js) กรองจาก tags ของงาน · ไม่มี chips = ไม่มีแถวปุ่ม
+      const hasTag = (w, c) => w.tagList.some((t) => c.tags.indexOf(String(t).toLowerCase()) !== -1);
+      const chips = asList(m.chips)
+        .map((c) => ({ label: c.label, tags: asList(c.tags).map((t) => String(t).toLowerCase()) }))
+        .filter((c) => c.label && list.some((w) => hasTag(w, c)));
+      let chipRow = null;
+      if (chips.length) {
+        const btns = [];
+        const pick = (c) => {
+          inline.close();
+          grid.classList.remove("show-all");
+          tiles.forEach((t, i) => t.classList.toggle("is-out", !!c && !hasTag(list[i], c)));
+          navList.length = 0;
+          list.forEach((w, i) => { if (!tiles[i].classList.contains("is-out")) navList.push(w); });
+          btns.forEach((b) => b.setAttribute("aria-pressed", String(b._chip === c)));
+          markExtra();
+          shown().slice(0, showCount()).forEach((t, i) => popNow(t, i * 40));
+        };
+        [null].concat(chips).forEach((c) => {
+          const n = c ? list.filter((w) => hasTag(w, c)).length : list.length;
+          const b = el("button", { type: "button", class: "px-chip work-chip", "aria-pressed": String(!c) }, [
+            el("span", { text: c ? c.label : "All" }), el("b", { text: String(n) }),
+          ]);
+          b._chip = c;
+          b.addEventListener("click", () => pick(b.getAttribute("aria-pressed") === "true" ? null : c));
+          btns.push(b);
+        });
+        chipRow = el("div", { class: "work-chips", role: "group", "aria-label": "Filter " + (m.short || m.label) }, btns);
+      }
+      markExtra();
       const block = el("section", { class: "work-type", "data-mode": m.id, "aria-label": m.label }, [
         el("div", { class: "work-type-head" }, [
           el("p", { class: "mini-label", text: list.length + (list.length > 1 ? " PROJECTS" : " PROJECT") }),
           el("h3", { class: "work-type-title" }, [iconFor({ icon: m.icon, sprite: m.sprite }), el("span", { text: m.label })]),
           m.desc ? el("p", { class: "work-type-desc", text: m.desc }) : null,
         ]),
-        el("div", { class: "work-type-body" }, [grid, more]),
+        el("div", { class: "work-type-body" }, [chipRow, grid, more]),
       ]);
       block.style.setProperty("--type-accent", (m.colors && m.colors.accent) || "var(--yellow)");
       wrap.appendChild(block);
@@ -1535,4 +1603,34 @@
   renderServices();
   renderAbout();
   renderContact();
+  followHash(true);
+  window.addEventListener("hashchange", () => followHash(false)); // วางลิงก์ใหม่ในแท็บเดิม
+
+  // เปิดเว็บมาพร้อมลิงก์ #about / #work/<งาน> → ไปที่ส่วนนั้น หรือเปิดผลงานนั้น
+  function followHash(first) {
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf("work/") === 0) {
+      const w = works.find((x) => slugOf(x) === h.slice(5));
+      if (w) viewer.open(w, worksOfMode(modeOfWork(w)));
+      h = "work";
+    } else if (viewer.isOpen()) viewer.close();
+    const target = h && h !== "top" && document.getElementById(h);
+    const jump = () => {
+      const header = document.querySelector(".topbar");
+      window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) + 8);
+    };
+    if (target) {
+      jump();
+      if (first) window.addEventListener("load", jump, { once: true }); // รูปโหลดเสร็จแล้วตำแหน่งอาจเลื่อน
+    }
+    if (!first) return;
+    // เลื่อนดูส่วนไหน แถบที่อยู่เว็บเปลี่ยนตาม (ไม่เพิ่มประวัติ ปุ่ม Back ใช้ได้ปกติ)
+    if (!("IntersectionObserver" in window)) return;
+    const watch = [document.querySelector(".hero")].concat(["work", "about", "services", "side", "clients", "contact"].map((id) => document.getElementById(id)));
+    const io = new IntersectionObserver((entries) => {
+      if (viewer.isOpen()) return;
+      entries.forEach((en) => { if (en.isIntersecting) setHash(en.target.id || ""); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    setTimeout(() => watch.forEach((n) => n && io.observe(n)), 600);
+  }
 })();

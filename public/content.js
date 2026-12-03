@@ -54,6 +54,14 @@ window.SITE = {
       line: "Video it is! From the shot list to the final cut. Here's one I made.",
       colors: { accent: "#FFB400" },   // Sunburst Gold
       filter: ["Short-form & Social", "Brand & Corporate", "Event & Creator Content", "Podcast & Long-form"],
+      // ปุ่มกรองย่อยในส่วน WORK: กรองจาก tags ของงาน (งานที่มี tag ตรงกับในวงเล็บจะขึ้น) · ปุ่มที่ไม่มีงานเลยจะไม่โชว์
+      chips: [
+        { label: "UGC & Reviews", tags: ["UGC", "Review", "Product Review"] },
+        { label: "AI & VFX", tags: ["AI", "VFX", "Green Screen"] },
+        { label: "Events", tags: ["Event"] },
+        { label: "Gaming", tags: ["Gaming"] },
+        { label: "Podcast", tags: ["Podcast", "Video Podcast"] },
+      ],
     },
     {
       id: "animation", label: "Animation", short: "Animation", sprite: "play", icon: "",
@@ -63,6 +71,13 @@ window.SITE = {
       filter: ["Motion & Animation"],
     },
   ],
+
+  // ลำดับกลุ่มงานในส่วน WORK (บนลงล่าง) ใช้ id ของ modes ด้านบน · ไม่เปลี่ยนลำดับโฟลเดอร์บน Cover
+  workOrder: ["video", "graphic", "animation"],
+
+  // หน้าต่างบน Cover ตอนเปิดเว็บ: โชว์งาน featured กี่ชิ้น และชื่อบนแถบหน้าต่าง
+  startHereCount: 4,
+  startHereLabel: "Start here",
 
   // แบรนด์ที่เคยทำงานด้วย (ขึ้นเป็นส่วน WORKED WITH ก่อนส่วนติดต่อ)
   workedWith: ["AIS", "Garena RoV Thailand", "Sale Here", "SB Design Square"],
@@ -139,8 +154,6 @@ window.SITE = {
     { name: "Podcast & Long-form", icon: "", sprite: "mic" },
     { name: "Motion & Animation", icon: "", sprite: "sparkle" },
   ],
-
-  marquee: ["PLAN", "SHOOT", "EDIT", "POST", "SHORT-FORM", "EVENT CONTENT", "OPEN FOR WORK"],
 
   services: [
     {
@@ -234,7 +247,7 @@ window.SITE = {
    ผลงาน (WORKS)
    ---------------------------------------------------------------------
    1 ชิ้น = 1 โปรเจกต์ ใส่ได้หลายคลิป (clips) จะมีปุ่ม 1 2 3 ให้สลับดู
-   featured: true = งานติดดาว ★ ขึ้นก่อนในโฟลเดอร์ (แนะนำโฟลเดอร์ละไม่เกิน 5) · ongoing: true = ซีรีส์ที่ยังทำต่อ
+   featured: true = งานติดดาว ★ ขึ้นก่อนในโฟลเดอร์ (แนะนำโฟลเดอร์ละไม่เกิน 5) + 4 ชิ้นแรกโชว์ในหน้าต่างบน Cover · ongoing: true = ซีรีส์ที่ยังทำต่อ
    ลำดับบนเว็บเรียงให้เอง: งานติดดาว → ปีใหม่ไปเก่า → ปีเท่ากันใช้ลำดับในไฟล์ (งานไม่มีปีอยู่ท้ายสุด)
    source = ที่มาของงาน: "in-house" (งานประจำ AIS) / "client" (ลูกค้าจ้าง, barter) / "competition" (ประกวด) / "personal" (ทำเอง)
    wip: true = ซ่อนไว้ไม่ขึ้นเว็บ
@@ -313,7 +326,7 @@ window.WORKS = [
       { url: "https://www.tiktok.com/@iggylengame/video/7657973131671293204", label: "Teaser: an AI shot drops the box from the sky", role: ["AI image-to-video"] },
     ],
     categories: ["Event & Creator Content", "Short-form & Social"],
-    tags: ["Gaming", "Event", "Offline Promo"],
+    tags: ["Gaming", "Event", "Offline Promo", "AI"],
     client: "Garena RoV Thailand",
     year: "2026",
     role: ["Concept", "On-site shoot", "Edit", "Post"],
@@ -332,7 +345,7 @@ window.WORKS = [
     clips: [
       { url: "https://www.tiktok.com/@ais_club/video/7701369408421154068", label: "Apply via LINE OA, with AI effects", role: ["Edit", "AI effects"] },
       { url: "https://www.tiktok.com/@ais_club/video/7481265093930437895", label: "Staff Party 2025: AI outfit swap", role: ["Concept", "Shoot", "Edit", "AI effects", "Post"] },
-      { url: "https://www.tiktok.com/@ais_club/video/7638923717929651477", label: "Staff Party 2026: green screen", role: ["Shoot", "Edit", "Green screen"] },
+      { url: "https://www.tiktok.com/@ais_club/video/7638923717929651477", label: "Staff Party 2026: a dress-up game edit", role: ["Shot planning", "Shoot", "Edit", "Green screen"] },
     ],
     categories: ["Brand & Corporate", "Short-form & Social"],
     tags: ["AI", "Green Screen", "VFX"],
@@ -489,7 +502,7 @@ window.WORKS = [
     // คลิปจากเพจ Mattress World (เพจที่นอนของ SB Design Square) · format = รูปทรงคลิป (เว็บเดาจากลิงก์ไม่ได้)
     clips: [
       { url: "https://www.facebook.com/reel/1368411784467787", label: "Mattress Expo: more deals than ever", format: "horizontal", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
-      { url: "https://www.instagram.com/reel/DF47eIpPx4c/", label: "The first job: a good mattress is self-care (my Instagram)", role: [] },   // TODO: หน้าที่ในงานแรก
+      { url: "https://www.instagram.com/reel/DF47eIpPx4c/", label: "The first job: a good mattress is self-care (my Instagram)", role: ["Script", "Shot planning", "Shoot", "On-camera", "Edit", "Post"] },
       { url: "https://www.facebook.com/SBMattressWorld/videos/3974091859510343/", label: "Home and mattress deals in one trip", format: "vertical", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
       { url: "https://www.facebook.com/SBMattressWorld/videos/1226994228963363/", label: "Everything in one place (bonus clip)", format: "vertical", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
     ],
@@ -499,9 +512,10 @@ window.WORKS = [
     client: "SB Design Square",
     year: "2025",
     highlight: "UGC-style promo clips for SB Design Square's Mattress Expo sale. My first clip for them led to three more jobs.",
+    links: [{ label: "Photo album on SB Design Square's page", url: "https://www.facebook.com/sbdesignsquarethailand/posts/1174134924759161/" }],
     details: {
       platform: "Instagram and Facebook (Mattress World page) · 0:25 to 0:47 per clip",
-      responsibility: "Came up with the ideas, shot, voiced and edited the three Mattress World clips myself.",
+      responsibility: "First job: wrote the script, planned the camera angles, shot it on location (tripod plus a helper, with the agency team on lighting), edited and posted it on my Instagram. Then came up with the ideas, shot, voiced and edited the three Mattress World clips myself, plus a photo album for the Mattress Expo post that SB Design Square ran on its main page.",
       results: "Repeat client: three more jobs followed the first clip",
       resultsSource: "My project history with SB Design Square, 2025",
     },
@@ -536,7 +550,7 @@ window.WORKS = [
     tags: ["Creator Program", "Product Review", "Cut on Action"],
     client: "iCreator Camp × SONY",
     year: "2025",
-    role: [],   // TODO: หน้าที่ (คิด / ถ่าย / ตัด / พากย์?)
+    role: ["Concept", "Shoot", "On-camera", "Edit", "Text overlay"],
     highlight: "The two camp briefs that made me the 5th winner out of 100 creators at iCreator Camp Gen 2, presented by SONY.",
     details: {
       platform: "Instagram Reels · vertical",
@@ -558,19 +572,20 @@ window.WORKS = [
     tags: ["UGC", "Review", "Barter", "Food"],
     client: "Barter collabs",
     year: "2023–2025",
-    role: [],   // TODO: หน้าที่ (คิด / ถ่าย / ตัด / พากย์?)
+    role: ["Concept", "Shoot", "On-camera", "Edit", "Text overlay"],
     highlight: "Review reels on my Instagram: barter collabs with brands and places I wanted to share myself.",
     details: { platform: "Instagram Reels (@ikkyoxd) · vertical" },
   },
   {
     title: "Green Screen: Zero-Budget Movie Scene",
+    wip: true,   // ซ่อน: เจ้าของบอกว่าบางฉากคล้ายหนังดัง อาจขึ้นเว็บไม่ได้ (รอยืนยันว่าคลิปไหนขึ้นได้)
     source: "personal",
     clips: ["https://www.tiktok.com/@ikkyoxd/video/7616574995463982357"],
     categories: ["Short-form & Social", "Motion & Animation"],
     tags: ["Green Screen", "VFX", "Cinematic", "Personal"],
     client: "@ikkyoxd",
     year: "2026",
-    role: [],   // TODO: หน้าที่ (คิด / ถ่าย / ตัด?)
+    role: ["Edit", "Green screen"],
     highlight: "A film-style scene shot against a green screen for zero budget, with the before and after side by side.",
     details: { platform: "TikTok (@ikkyoxd) · vertical" },
   },
@@ -589,7 +604,7 @@ window.WORKS = [
     categories: ["Character & Illustration", "Brand & Corporate"],
     tags: ["Character", "Mascot", "Merchandise"],
     client: "AIS",
-    year: "",   // TODO
+    year: "2024",
     role: ["Concept", "Character design", "Illustration"],
     highlight: "A mascot for the AIS and 3BB merger, taken from first idea to animation, decorations and merchandise.",
     details: { tools: ["Procreate", "Adobe Illustrator"] },
@@ -642,6 +657,7 @@ window.WORKS = [
     categories: ["Graphic Design", "Brand & Corporate"],
     tags: ["Infographic", "Internal Comms"],
     client: "AIS",
+    year: "2023",
     role: ["Design"],
     highlight: "Infographics that make safety tips, benefits and staff events easy to read at a glance.",
     details: { tools: ["Canva", "Adobe Photoshop"] },
@@ -677,6 +693,7 @@ window.WORKS = [
     categories: ["Graphic Design", "Brand & Corporate"],
     tags: ["Social Media", "Facebook"],
     client: "AIS Club",
+    year: "2026",
     role: ["Design"],
     highlight: "Facebook post sets for event recaps, executive quotes and staff activities.",
   },
@@ -702,6 +719,7 @@ window.WORKS = [
     tags: ["Branding"],
     client: "Chem by Jaejo",
     links: [{ label: "Instagram @chem.by.jaejo", url: "https://www.instagram.com/chem.by.jaejo/" }],
+    year: "2024",
     role: ["Design"],
     highlight: "A rebrand for a more consistent visual identity and brand presence.",
     details: { tools: ["Canva", "Adobe Photoshop", "Procreate"] },
@@ -713,17 +731,21 @@ window.WORKS = [
     categories: ["Graphic Design", "Brand & Corporate"],
     tags: ["E-card", "Songkran"],
     client: "AIS",
+    year: "2024",
     role: ["Design"],
     highlight: "Songkran e-card from the executives, sent by internal email.",
     details: { tools: ["Adobe Photoshop", "Canva"] },
   },
   {
     title: "Instagram Filters",
-    wip: true,   // ซ่อน: Instagram ปิดระบบฟิลเตอร์ของครีเอเตอร์แล้ว ลองใช้ไม่ได้ · มีคลิปอัดหน้าจอตอนใช้ฟิลเตอร์ค่อยเปิดใหม่
+    source: "in-house",
+    // Instagram ปิดระบบฟิลเตอร์ของครีเอเตอร์แล้ว ลองใช้ไม่ได้ เลยใช้คลิปคอนเทนต์ที่ทำจากฟิลเตอร์อันแรกแทน · ถ้าเจอคลิปอัดหน้าจออันอื่น เพิ่มใน clips ได้
+    clips: [{ url: "https://www.tiktok.com/@ais_club/video/7246329196736236805", label: "The first filter (AIS Pride Month), made into a TikTok" }],
     images: [{ src: "images/work/gfx-ig-filters.jpg" }],
     categories: ["Graphic Design"],
     tags: ["AR", "Instagram"],
-    client: "",   // TODO
+    client: "AIS",
+    year: "2023",
     role: ["Design"],
     highlight: "A set of Instagram face filters.",
     // links: [{ label: "Try the filters", url: "TODO" }],
@@ -742,6 +764,7 @@ window.WORKS = [
     title: "Competition Entries",
     source: "competition",
     images: [
+      { src: "images/work/gfx-comp-rabbit-card.jpg", caption: "My Rabbit card design for the Australian Embassy's 2023 competition" },
       { src: "images/work/gfx-comp-fastwork.jpg", caption: "#FastChallenge by Fastwork" },
       { src: "images/work/gfx-comp-australian-embassy.jpg", caption: "Australian Embassy's 2023 Rabbit Card Competition" },
     ],
@@ -772,8 +795,8 @@ window.WORKS = [
   {
     title: "Internal Podcast (Video Series)",
     source: "in-house",
-    wip: true,   // ซ่อน: รอคลิปสั้นตัดจากพอดแคสต์ (YouTube unlisted) แล้วค่อยเปิด
-    clips: [],   // TODO: ลิงก์ตอนที่เปิดเผยได้
+    clips: [{ url: "https://www.tiktok.com/@ais_club/video/7259338325486570757", label: "A short cut from the podcast, made for TikTok" }],
+    thumbnail: "images/thumbs/video-podcast-1.jpg",   // ปกอัตโนมัติของ TikTok คลิปนี้เป็นจอเหลืองเปล่า เลยใช้รูปจากสไลด์แทน
     images: [
       { src: "images/work/video-podcast-1.jpg" },
       { src: "images/work/video-podcast-2.jpg" },
@@ -781,7 +804,7 @@ window.WORKS = [
     categories: ["Podcast & Long-form", "Brand & Corporate"],
     tags: ["Podcast", "Multicam", "Green Screen"],
     client: "AIS",
-    year: "2026",
+    year: "2023",   // ปีที่ลงคลิปสั้นบน TikTok
     role: ["Content writing", "Design", "Shoot", "Edit", "Publish"],
     highlight: "Turned an internal podcast into a video show and published a 6-episode series.",
     details: {
@@ -798,7 +821,7 @@ window.WORKS = [
     ],
     images: [{ src: "images/work/video-songkran-ecard-before-after.jpg" }],
     categories: ["Short-form & Social", "Brand & Corporate"],
-    tags: ["Before / After", "Songkran"],
+    tags: ["Before / After", "Songkran", "AI"],
     client: "AIS",
     year: "2025–2026",
     highlight: "Songkran greetings from the executives to all staff: their photos retouched into Songkran shirts, then animated with a greeting.",
@@ -829,6 +852,7 @@ window.WORKS = [
     categories: ["Motion & Animation", "Brand & Corporate"],
     tags: ["2D Animation", "Character"],
     client: "AIS",
+    year: "2024",
     role: ["Character design", "Animation"],
     highlight: "2D animation starring the AIS × 3BB mascots.",
   },

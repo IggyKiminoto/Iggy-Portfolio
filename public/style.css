@@ -180,6 +180,7 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
   transform: rotate(-2deg);
   box-shadow: 4px 4px 0 var(--ink);
 }
+.label-part { display: inline-block; white-space: nowrap; }
 .hero-title {
   font-size: clamp(38px, 10.5vw, 64px);
   margin: 14px 0 10px;
@@ -309,6 +310,10 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
 }
 .folder-front .chip-icon { position: absolute; top: 7px; right: 8px; width: 22px; height: 22px; }
 .folder-name { font-weight: 800; font-size: 16px; line-height: 1.15; padding-right: 22px; overflow-wrap: anywhere; }
+/* โฟลเดอร์บน Cover: ชื่ออยู่บรรทัดเดียวเสมอ ตัวหนังสือย่อตามความกว้างโฟลเดอร์ (คำว่า Animation ไม่ตกบรรทัด) */
+.host-choice { container-type: inline-size; }
+.host-choice .folder-name { white-space: nowrap; overflow-wrap: normal; font-size: min(var(--fn, 16px), calc((100cqi - var(--fr, 50px)) / 5.1)); }
+/* --fn = ขนาดตัวหนังสือปกติ · --fr = พื้นที่ที่กันไว้ให้ไอคอนมุมขวา + ขอบซ้าย */
 .folder-count { font-family: var(--pixel); font-size: 10px; letter-spacing: .04em; opacity: .8; }
 /* เอาเมาส์ชี้ / เลือกแล้ว: งานโผล่ออกมามากขึ้น (spoiler) */
 .folder:hover .peek-card, .folder[aria-pressed="true"] .peek-card, .folder[aria-selected="true"] .peek-card { translate: 0 -22%; }
@@ -355,6 +360,7 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
   .host-choices { gap: 10px; }
   .host-choice { width: calc((100vw - 32px - 2 * 10px - 12px) / 3); max-width: 130px; }
   .folder-name { font-size: 13px; }
+  .host-choice { --fn: 13px; --fr: 36px; }
   .host-choice .folder-count { font-size: 8px; }
   .folder-front { padding: 6px 7px 7px; }
   .folder-front .chip-icon { width: 16px; height: 16px; top: 5px; right: 5px; }
@@ -371,7 +377,7 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
   .host { --char-w: clamp(250px, 18vw, 360px); }
   .host-speech { font-size: clamp(17px, 1.25vw, 24px); padding: 16px 24px; }
   .host-choice { width: auto; max-width: clamp(150px, 11.5vw, 230px); }
-  .host .folder-name { font-size: clamp(16px, 1.25vw, 24px); }
+  .host-choice { --fn: clamp(16px, 1.25vw, 24px); --fr: 56px; }
   .host .folder-count { font-size: 11px; }
   .host .folder-front .chip-icon { width: 28px; height: 28px; }
   .win-title { font-size: 16px; }
@@ -401,6 +407,11 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
 .w-min::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 3px; background: var(--ink); }
 .w-max::after { content: ""; position: absolute; inset: 3px; border: 2px solid var(--ink); border-top-width: 3px; }
 .win-ctrls .w-close { background: #FE6D73; }
+/* หน้าต่างบน Cover กดปุ่มพวกนี้ไม่ได้ เลยทำเป็นสีเทา (ปุ่ม X สีแดงที่กดได้มีแค่ในหน้าต่างผลงาน) */
+.hero .win-ctrls i { background: #C9D2D6; border-color: color-mix(in srgb, var(--ink) 55%, #C9D2D6); }
+.hero .win-ctrls .w-min::after, .hero .win-ctrls .w-max::after { background: none; border-color: #8A9AA3; }
+.hero .win-ctrls .w-min::after { background: #8A9AA3; }
+.hero .win-ctrls .w-close::before, .hero .win-ctrls .w-close::after { background: #8A9AA3; }
 .w-close::before, .w-close::after { content: ""; position: absolute; left: 2px; right: 2px; top: 7px; height: 2px; background: var(--paper); rotate: 45deg; }
 .w-close::after { rotate: -45deg; }
 .win-screen { position: relative; margin: 8px 8px 4px; border: 2px solid var(--ink); background: var(--ink); overflow: hidden; }
@@ -537,26 +548,6 @@ main { overflow-x: clip; } /* กันแถบวิ่งเอียงล�
   .tv-grill { height: 10px; } .tv-knobs i { width: 14px; height: 14px; border-width: 2px; }
 }
 
-/* ---------- ตัววิ่งเหลือง ---------- */
-.ticker {
-  position: relative; z-index: 5;
-  margin: -30px -20px 0;
-  background: var(--yellow);
-  border-block: 3px solid var(--ink);
-  transform: rotate(-1.2deg);
-  overflow: hidden;
-  padding: 5px 0;
-}
-.ticker-track {
-  display: flex; width: max-content;
-  /* ข้อความนิ่ง ไม่วิ่ง (อ่านสบายตา) */
-}
-.ticker-item {
-  display: flex; align-items: center; gap: 18px; padding-right: 18px;
-  font-family: var(--pixel); font-weight: 700; font-size: 14px; white-space: nowrap;
-}
-.ticker-item .sprite { width: 14px; height: 14px; }
-
 /* =====================================================================
    ส่วนเนื้อหา
    ===================================================================== */
@@ -615,9 +606,9 @@ mark {
 .roles .is-ongoing { display: inline-block; font-size: 13px; font-weight: 600; padding: 0 9px; border: 2px solid var(--ink); }
 .roles .is-selected {
   display: inline-flex; align-items: center; gap: 6px; margin-right: 6px;
-  font-size: 13px; font-weight: 600; padding: 0 9px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink);
+  font-size: 13px; font-weight: 600; padding: 0 9px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
 }
-.roles .is-selected .sprite { width: 12px; height: 12px; }
+.roles .is-selected .sprite { width: 18px; height: 16px; }
 /* หน้าที่แยกตามขั้นตอน */
 .phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 10px; align-items: baseline; }
 .phases li { display: contents; }
@@ -903,7 +894,6 @@ mark {
   50% { background-position: 63px -24px; }
   75% { background-position: -13px -88px; }
 }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes tv-off {
   0%  { transform: scale(1); filter: none; }
   25% { transform: scale(1.04); filter: brightness(1.6) contrast(1.4); }
@@ -959,11 +949,10 @@ html.is-locked { overflow: hidden; }
 .tile-client, .tile-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-sub { font-size: 11px; opacity: .85; }
 /* ดาวงานเด่น (featured) หน้าชื่องาน */
-.tile-star {
-  display: inline-grid; place-items: center; vertical-align: -2px; margin-right: 5px;
-  width: 1.05em; height: 1.05em; background: var(--yellow); border: 1.5px solid var(--ink); color: var(--ink);
-}
-.tile-star .sprite { width: 70%; height: 70%; }
+.tile-star { display: inline-block; vertical-align: -2px; margin-right: 5px; width: 18px; height: 16px; }
+.tile-star .sprite { display: block; width: 18px; height: 16px; }
+.tile-grid.in-win .tile-star { width: 14px; height: 13px; vertical-align: -1px; }
+.tile-grid.in-win .tile-star .sprite { width: 14px; height: 13px; }
 /* ตรงเป็นปกติ เอียงนิดเดียวตอนเอาเมาส์ชี้ */
 @media (hover: hover) {
   .tile:hover { rotate: -1.2deg; translate: 0 -3px; box-shadow: 5px 5px 0 var(--ink); }
@@ -1031,6 +1020,9 @@ html.is-locked { overflow: hidden; }
 .tile-grid.in-win .tile-kind { top: 3px; right: 3px; padding: 2px; box-shadow: none; }
 .tile-grid.in-win .tile-kind .sprite { width: 11px; height: 11px; }
 .tile-grid.in-win .tile-kind b { font-size: 9px; }
+/* งานเด่นตอนเปิดเว็บ: 2 คอลัมน์ การ์ดใหญ่ขึ้น อ่านชื่อง่าย */
+.tile-grid.in-win.is-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
+.tile-grid.in-win.is-picks .tile-title { font-size: 14px; }
 .hero .win-screen:has(.is-msg) { display: grid; }
 .hero .win-screen .win-off.is-msg { width: 100%; height: 100%; aspect-ratio: auto; }
 @media (min-width: 1400px) {
@@ -1063,6 +1055,17 @@ html.is-locked { overflow: hidden; }
 .work-type-body { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0; }
 .work-type-body .tile-grid { width: 100%; }
 .tile-grid:not(.show-all) .is-extra { display: none; }
+.tile-grid .tile.is-out { display: none; }
+/* ปุ่มกรองย่อยของวิดีโอ (UGC, AI & VFX …) */
+.work-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: -4px 0 0; }
+.work-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; padding: 3px 11px; }
+.work-chip b { font: 400 10px/1 var(--pixel); opacity: .7; }
+.work-chip[aria-pressed="true"] { background: var(--type-accent, var(--yellow)); }
+@media (max-width: 899px) {
+  .work-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding: 4px 2px 6px; scrollbar-width: none; }
+  .work-chips::-webkit-scrollbar { display: none; }
+  .work-chip { flex: none; font-size: 13px; padding: 2px 9px; gap: 5px; }
+}
 .work-more-btn { font-size: 16px; padding: 9px 18px; }
 @media (min-width: 1400px) { .work .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 899px) {
@@ -1081,7 +1084,9 @@ html.is-locked { overflow: hidden; }
   display: flex; flex-direction: column; transform: none; rotate: 0deg;
 }
 .viewer-win .win-bar { flex: none; }
-.viewer-close { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.viewer-link { margin-left: auto; flex: none; font: 600 13px/1 var(--font); padding: 5px 10px; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.viewer-link:active { translate: 2px 2px; box-shadow: none; }
+.viewer-close { margin-left: 8px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .viewer-close .w-close { display: block; position: relative; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 4px; background: #FE6D73; }
 .viewer-close:focus-visible { outline: 3px dashed var(--paper); outline-offset: 2px; }
 .viewer-body {
