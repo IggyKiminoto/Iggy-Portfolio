@@ -2,6 +2,7 @@
 
 Read this first in every new session. It holds the decisions made so far, so they don't get re-asked or undone.
 The owner's editing guide (Thai) is `HOW-TO.md`. Keep both files up to date when something changes (see the end of this file).
+The latest session handoff (status, open PRs, pending questions, cover links) is `handoff.md`. Read it next.
 
 ## Who and what
 
@@ -78,6 +79,7 @@ The owner's editing guide (Thai) is `HOW-TO.md`. Keep both files up to date when
 ## Workflow
 
 - Develop on the branch the session gives you. One PR per round of feedback. The owner reviews the Cloudflare preview, then merges.
+- **Before starting, list open PRs and remote branches** (`gh api repos/IggyKiminoto/Iggy-Portfolio/pulls`). Other Claude sessions and Codex have worked on this repo in parallel (PRs #13, #14, #15 overlapped in Dec 2026). Don't redo work an open PR already does; tell the owner which PR to merge or close first.
 - After a merge, restart the branch from `origin/main` and use `--force-with-lease`.
 - No commits or PRs unless the owner's request implies them (each round so far: commit, push, open or update the PR).
 - No model names or IDs in commits, PRs or code.
