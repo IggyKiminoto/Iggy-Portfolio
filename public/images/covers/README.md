@@ -43,9 +43,9 @@ Claude อัปเดตตารางนี้ทุกครั้งที�
 | # | ผลงาน | ชื่อไฟล์ | หน้า Canva | ขึ้นเว็บ |
 |---|---|---|---|---|
 | 1 | BODY HACK: Work Pain Podcast — EP.1 | `body-hack-work-pain-podcast-ep-1.jpg` | 6 | ✅ |
-| 2 | HR Chatbot Launch Animation | `hr-chatbot-launch-animation.jpg` |  | ⬜ |
+| 2 | HR Chatbot Launch Animation | `hr-chatbot-launch-animation.jpg` | 1 | ✅ |
 | 3 | AIS Club Launch: Employer Branding | `ais-club-launch-employer-branding.jpg` |  | ⬜ |
-| 4 | RoV Day 2026 at Siam | `rov-day-2026-at-siam.jpg` |  | ⬜ |
+| 4 | RoV Day 2026 at Siam | `rov-day-2026-at-siam.jpg` | 4 | ✅ |
 | 5 | AI & VFX Edits for AIS | `ai-vfx-edits-for-ais.jpg` |  | ⬜ |
 | 6 | JUMP Thailand Hackathon 2026 | `jump-thailand-hackathon-2026.jpg` |  | ⬜ |
 | 7 | AIS Wellness: Hack Your Health | `ais-wellness-hack-your-health.jpg` |  | ⬜ |
@@ -69,7 +69,7 @@ Claude อัปเดตตารางนี้ทุกครั้งที�
 | 25 | Competition Entries | `competition-entries.jpg` |  | ⬜ |
 | 26 | Better Content with Generative AI | `better-content-with-generative-ai.jpg` |  | ⬜ |
 | 27 | Internal Podcast (Video Series) | `internal-podcast-video-series.jpg` |  | ⬜ |
-| 28 | SB Design Square: Mattress Expo | `sb-design-square-mattress-expo.jpg` |  | ⬜ |
+| 28 | SB Design Square: Mattress Expo | `sb-design-square-mattress-expo.jpg` | 28 | ✅ |
 | 29 | Songkran Greeting: Before / After | `songkran-greeting-before-after.jpg` |  | ⬜ |
 | 30 | Project VTR | `project-vtr.jpg` |  | 🙈 |
 | 31 | AIS × 3BB Mascot Animation | `ais-3bb-mascot-animation.jpg` |  | ⬜ |

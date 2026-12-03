@@ -827,7 +827,7 @@
     // ป้ายตำแหน่ง: ขึ้นบรรทัดใหม่ได้เฉพาะตรง "·" (คำว่า Animation จะไม่ตกไปอยู่บรรทัดเดียว)
     const roleEl = document.querySelector("[data-site=role]");
     if (roleEl && SITE.role) roleEl.replaceChildren(...String(SITE.role).split(" · ").map((part, i, all) =>
-      el("span", { class: "label-part", text: part + (i < all.length - 1 ? " · " : "") })
+      el("span", { class: "label-part", text: part + (i < all.length - 1 ? " ·" : "") })
     ));
     setText("[data-site=tagline]", SITE.tagline);
     setText("[data-site=about]", SITE.about);
