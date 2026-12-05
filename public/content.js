@@ -502,7 +502,7 @@ window.WORKS = [
     // คลิปจากเพจ Mattress World (เพจที่นอนของ SB Design Square) · format = รูปทรงคลิป (เว็บเดาจากลิงก์ไม่ได้)
     clips: [
       { url: "https://www.facebook.com/reel/1368411784467787", label: "Mattress Expo: more deals than ever", format: "horizontal", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
-      { url: "https://www.instagram.com/reel/DF47eIpPx4c/", label: "The first job: a good mattress is self-care (my Instagram)", role: ["Script", "Shot planning", "Shoot", "On-camera", "Edit", "Post"] },
+      { url: "https://www.instagram.com/reel/DF47eIpPx4c/", label: "Earlier Mattress World reel: A good mattress is self-care (my Instagram)", role: ["Script", "Shot planning", "Shoot", "On-camera", "Edit", "Post"] },
       { url: "https://www.facebook.com/SBMattressWorld/videos/3974091859510343/", label: "Home and mattress deals in one trip", format: "vertical", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
       { url: "https://www.facebook.com/SBMattressWorld/videos/1226994228963363/", label: "Everything in one place (bonus clip)", format: "vertical", role: ["Concept", "Shoot", "Voiceover", "Edit"] },
     ],
@@ -511,12 +511,12 @@ window.WORKS = [
     tags: ["UGC", "Review", "Product", "Voiceover"],
     client: "SB Design Square",
     year: "2025",
-    highlight: "UGC-style promo clips for SB Design Square's Mattress Expo sale. My first clip for them led to three more jobs.",
+    highlight: "Created two commissioned Mattress Expo promos and one bonus clip for Mattress World at SB Design Square.",
     links: [{ label: "Photo album on SB Design Square's page", url: "https://www.facebook.com/sbdesignsquarethailand/posts/1174134924759161/" }],
     details: {
       platform: "Instagram and Facebook (Mattress World page) · 0:25 to 0:47 per clip",
       responsibility: "First job: wrote the script, planned the camera angles, shot it on location (tripod plus a helper, with the agency team on lighting), edited and posted it on my Instagram. Then came up with the ideas, shot, voiced and edited the three Mattress World clips myself, plus a photo album for the Mattress Expo post that SB Design Square ran on its main page.",
-      results: "Repeat client: three more jobs followed the first clip",
+      results: "Three campaign videos published on Mattress World’s Facebook page.",
       resultsSource: "My project history with SB Design Square, 2025",
     },
   },
@@ -542,20 +542,21 @@ window.WORKS = [
     featured: true,
     source: "competition",
     clips: [
-      { url: "https://www.instagram.com/reel/DJu9Cd9z8Fm/", label: "Brief: why upgrade to the SONY ZV-E10 II" },
-      { url: "https://www.instagram.com/reel/DJIZD18zAYo/", label: "Brief: No More Burnout, one room made exciting with cut-on-action edits" },
+      { url: "https://www.instagram.com/reel/DJIZD18zAYo/", label: "No More Burnout: One-room cut-on-action edit" },
+      { url: "https://www.instagram.com/reel/DJu9Cd9z8Fm/", label: "Sony ZV-E10 II review" },
     ],
-    thumbnail: "images/thumbs/ig-DJu9Cd9z8Fm.jpg",
+    cover: "images/thumbs/ig-DJu9Cd9z8Fm.jpg", // ปกการ์ดเดิม ไม่ใช้เป็นปกคลิป No More Burnout
     categories: ["Short-form & Social", "Event & Creator Content"],
     tags: ["Creator Program", "Product Review", "Cut on Action"],
     client: "iCreator Camp × SONY",
     year: "2025",
     role: ["Concept", "Shoot", "On-camera", "Edit", "Text overlay"],
-    highlight: "The two camp briefs that made me the 5th winner out of 100 creators at iCreator Camp Gen 2, presented by SONY.",
+    highlight: "Two iCreator Camp Gen 2 briefs: a one-room short built around cut-on-action editing, and a Sony ZV-E10 II review.",
+    links: [{ label: "Official iCreator Camp results (RAiNMaker)", url: "https://www.rainmaker.in.th/icreator-camp-gen-2-presented-by-sony-winners/" }],
     details: {
       platform: "Instagram Reels · vertical",
-      results: "5th winner out of 100 campers, judged on both briefs",
-      resultsSource: "iCreator Camp winners announcement, 24 May 2025",
+      results: "Placed 5th overall at iCreator Camp Gen 2, based on both briefs.",
+      resultsSource: "RAiNMaker’s official iCreator Camp results",
     },
   },
   {
