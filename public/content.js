@@ -545,7 +545,7 @@ window.WORKS = [
       { url: "https://www.instagram.com/reel/DJIZD18zAYo/", label: "No More Burnout: One-room cut-on-action edit" },
       { url: "https://www.instagram.com/reel/DJu9Cd9z8Fm/", label: "Sony ZV-E10 II review" },
     ],
-    thumbnail: "images/thumbs/ig-DJu9Cd9z8Fm.jpg",
+    cover: "images/thumbs/ig-DJu9Cd9z8Fm.jpg", // ปกการ์ดเดิม ไม่ใช้เป็นปกคลิป No More Burnout
     categories: ["Short-form & Social", "Event & Creator Content"],
     tags: ["Creator Program", "Product Review", "Cut on Action"],
     client: "iCreator Camp × SONY",
