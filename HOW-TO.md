@@ -184,7 +184,8 @@ Cloudflare → Workers & Pages → `iggy-portfolio` → **Deployments** → `…
 | ประสบการณ์ | `experience` | `points` = รายการย่อย |
 | โปรแกรม / ภาษา | `tools`, `languages` | |
 | คำบรรยายรูปกิจกรรม | `galleryCaptions` | `1: "iCreator Camp 2025",` (เลข = about-เลข) |
-| ปุ่ม Resume | `resume` | ลิงก์ไฟล์ PDF (เช่น Google Drive แชร์สาธารณะ) ว่าง = ไม่มีปุ่ม |
+| ปุ่ม Resume | `resume` | ลิงก์ไฟล์ PDF หรือลิงก์ "ดูอย่างเดียว" ของ Canva (ห้ามใช้ลิงก์แก้ไข) ว่าง = ไม่มีปุ่ม · ขึ้น 3 ที่: เมนูบน, About, Contact |
+| ตัวเลขสรุปบนสุดของ About | `glance` | `{ value: "TOP 5", label: "..." }` 3–4 ช่อง · ใช้เฉพาะตัวเลขจริงจาก Resume |
 | Side Projects | `sideProjects` | ใส่ `asOf` = วันที่เก็บตัวเลขเสมอ |
 | Worked With | `workedWith` | |
 | ติดต่อ | `contact` | `email`, `line`, `tiktok`, `youtube`, `facebook` · ว่าง = ไม่แสดง |

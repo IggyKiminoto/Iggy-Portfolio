@@ -231,7 +231,15 @@ window.SITE = {
   },
   tools: ["Premiere Pro", "After Effects", "CapCut", "Photoshop"],
   languages: ["Thai (native)", "English"],
-  resume: "",         // ลิงก์ Resume (ปล่อยว่าง = ไม่แสดงปุ่ม)
+  // ลิงก์ Resume (ปล่อยว่าง = ไม่แสดงปุ่ม) · ตอนนี้ = ลิงก์ "ดูอย่างเดียว" ของ Canva (คนดูแก้ไม่ได้)
+  resume: "https://www.canva.com/d/kbHBjLbUyDQSCk5",
+
+  // ตัวเลขสรุปบนสุดของส่วน About (จาก Resume) · ใส่ได้ 3–4 ช่อง · ลบทั้งหมด = ไม่แสดง
+  glance: [
+    { value: "4+ YRS", label: "In-house video & content at AIS" },
+    { value: "TOP 5", label: "iCreator Camp Gen 2 × SONY, 2025" },
+    { value: "15K+", label: "Followers on my RoV gaming channel" },
+  ],
 
   contact: {
     line: "",         // เช่น "https://line.me/ti/p/~yourid"
