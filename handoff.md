@@ -18,8 +18,8 @@
 ## 2. สิ่งที่แชทก่อนทำไปแล้ว (PR #12 และ #15 merge แล้ว)
 
 - **BODY HACK: Work Pain Podcast — EP.1** งานล่าสุด ★ · YouTube · ชื่อตอนตามคลิปบน YouTube · ปก 1:1 จาก Canva หน้า 6
-- **SB Design Square: Mattress Expo** (2025, ลูกค้าจ้าง) 4 คลิป: งานแรกบน IG ของเจ้าของ + 3 คลิปบนเพจ Mattress World · ผลลัพธ์ "งานแรกทำให้ได้งานต่ออีก 3 งาน"
-- **AIS Sports Day 2024**, **iCreator Camp Gen 2: SONY Briefs** (5th winner จาก 100 คน), **UGC Reviews: Food & Shopping**, **Green Screen: Zero-Budget Movie Scene** เพิ่มใหม่
+- **SB Design Square: Mattress Expo** (2025, ลูกค้าจ้าง) 4 คลิป: งานแรกบน IG ของเจ้าของ + 3 คลิปบนเพจ Mattress World · สามคลิปบนเพจแบ่งเป็นงานจ้าง 2 คลิปและคลิปโบนัส 1 คลิป
+- **AIS Sports Day 2024**, **iCreator Camp Gen 2: SONY Briefs** (อันดับ 5 รวมสองโจทย์ ลิงก์ผลจากผู้จัด และเปิด No More Burnout ก่อน), **UGC Reviews: Food & Shopping**, **Green Screen: Zero-Budget Movie Scene** เพิ่มใหม่
 - Songkran Greeting มี 2 คลิป (2026 แนวนอน, 2025 แนวตั้ง) · RoV Day 2026 เพิ่มคลิปทีเซอร์ AI · ลูกค้า Rebranding = Chem by Jaejo, Character Design Proposals = OAZisCare · Mascot Animation ลิงก์ไป Microsoft Sway
 - ซ่อน (`wip`): Project VTR, Instagram Filters, NFT Game Characters, Internal Podcast
 - ระบบ: `format` ทีละคลิป (กรอบตัวเล่นเปลี่ยนตามคลิป), `thumbnail` (ปกสำรอง), `source`, การเรียงอัตโนมัติ, ป้ายดาว
