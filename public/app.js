@@ -1491,6 +1491,12 @@
   }
 
   function renderAbout() {
+    // ตัวเลขสรุปบนสุดของ About (SITE.glance) ให้ HR อ่านจบใน 5 วินาที
+    const glance = document.getElementById("glance");
+    if (glance) {
+      asList(SITE.glance).forEach((g) => glance.appendChild(el("li", {}, [el("strong", { text: g.value }), el("span", { text: g.label })])));
+      glance.hidden = !glance.children.length;
+    }
     // รูปโปรไฟล์: SITE.photo หรือ images/profile.jpg (.jpeg / .png / .webp) ไม่มีก็ใช้รูปพิกเซล
     const photo = document.getElementById("photo");
     const fallback = spriteNode("gamepad");
@@ -1529,8 +1535,9 @@
     if (!langs.children.length) document.getElementById("languages-wrap").remove();
 
     if (SITE.resume) {
-      ["resume-about", "resume-contact"].forEach((id) => {
+      ["resume-top", "resume-about", "resume-contact"].forEach((id) => {
         const a = document.getElementById(id);
+        if (!a) return;
         a.href = SITE.resume;
         a.hidden = false;
       });

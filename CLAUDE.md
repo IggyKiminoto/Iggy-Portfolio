@@ -67,6 +67,9 @@ The latest session handoff (status, open PRs, pending questions, cover links) is
 - **Mobile WORK:** short scroll, "pick what you want to see". A list with rows that expand inline, one open at a time. Desktop is "complete and clearly divided"; mobile is "less scrolling". They are intentionally different.
 - **Viewer:** XP-style modal with prev/next, Esc and focus trap.
 - **Contact:** envelope card ("contact me!") that opens to show the email and a Copy button. Nothing outside the envelope (the owner rejected the extra email line from PR #14).
+- **Resume (Dec 2026):** `SITE.resume` is the Canva view-only link of the owner's resume design (never the edit link). The button shows in the top bar, About and Contact. The session network blocks Canva's export downloads, so a hosted PDF needs the owner to drop the file in chat.
+- **Tools list:** only tools the owner is fluent in. After Effects was removed on purpose (Dec 2026, owner is not fluent); Photoshop is a strong skill.
+- **At a glance (`SITE.glance`):** 3 stat boxes at the top of About, from resume figures (4+ yrs AIS, Top 5 iCreator × SONY, 15K+ RoV followers). It replaces the proposed summary strip under the cover, since the owner rejected strips there.
 - "Worked With" sits near the bottom of the page, not up top.
 - "Garena RoV Thailand" is one client name; don't split it.
 - The DNA and Culture Animation project was removed on purpose.
