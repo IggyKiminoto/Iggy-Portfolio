@@ -231,8 +231,8 @@ window.SITE = {
   },
   tools: ["Premiere Pro", "Photoshop", "CapCut", "Procreate", "Canva"],   // ใส่เฉพาะที่ใช้คล่อง (After Effects เอาออกตามที่เจ้าของบอก)
   languages: ["Thai (native)", "English"],
-  // ลิงก์ Resume (ปล่อยว่าง = ไม่แสดงปุ่ม) · ตอนนี้ = ลิงก์ "ดูอย่างเดียว" ของ Canva (คนดูแก้ไม่ได้)
-  resume: "https://www.canva.com/d/kbHBjLbUyDQSCk5",
+  // ลิงก์ Resume (ปล่อยว่าง = ไม่แสดงปุ่ม) · ลิงก์ที่เจ้าของส่งมา (เปิดได้โดยไม่ต้องล็อกอิน)
+  resume: "https://canva.link/am9q4ch4ewqsryl",
 
   // ตัวเลขสรุปบนสุดของส่วน About (จาก Resume) · ใส่ได้ 3–4 ช่อง · ลบทั้งหมด = ไม่แสดง
   glance: [
